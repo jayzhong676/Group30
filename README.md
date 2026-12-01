@@ -1,143 +1,118 @@
-# Bike-Sharing Demand Analysis System
+# Group30 - Bike-Sharing Demand Analysis System
 
-A desktop application (Traditional Chinese / English) that reads a bike-sharing
-rental CSV, validates it, compares demand across weather, season and day type,
-draws the charts and exports a self-contained HTML report.
+A desktop application for exploring bike-sharing rental demand. It reads CSV files, checks data quality, compares demand by weather, season and day type, and exports charts and statistics. The application supports English and Traditional Chinese.
 
-* Course: UNI 2002BEW Co-creating with AI — Individual Assignment 2
-* Data: UCI Machine Learning Repository, *Bike Sharing Dataset* (id 275),
-  Capital Bikeshare, Washington D.C., 2011–2012
-* Interface: tkinter · Analysis: pandas · Charts: matplotlib
+## Download and run the Windows application
 
----
+**The Windows executable does not require a separate Python installation.**
 
-## 1. Quick start
+1. Open the [Group30 repository](https://github.com/jayzhong676/Group30).
+2. Find **Releases** on the right of the repository page and open the latest release, or use the [download page](https://github.com/jayzhong676/Group30/releases/latest).
+3. Expand **Assets** if the file list is collapsed.
+4. Click **`bike-demand-system-windows.exe`**. This is the Windows application. The **Source code (zip)** and **Source code (tar.gz)** downloads contain project files rather than the executable.
+5. Wait for the download to finish. The file is approximately **297 MiB (312 MB)**. In Chrome or Edge on Windows, press **Ctrl + J** to check download progress.
+6. Click **Show in folder**, then double-click `bike-demand-system-windows.exe` to launch the application.
+7. If the interface opens in Traditional Chinese, click **English** in the application toolbar.
 
-```bat
-pip install -r requirements.txt
+[Download the Windows application directly](https://github.com/jayzhong676/Group30/releases/download/v1.0.0/bike-demand-system-windows.exe)
 
-REM modular edition
+The executable is for Windows. On other operating systems, use the Python source version with Python, tkinter and the required libraries installed.
+
+## Download a sample dataset
+
+The application needs a CSV file to display results. Download one of the supplied examples:
+
+- [day.csv - daily rental data](https://raw.githubusercontent.com/jayzhong676/Group30/main/data/day.csv): 731 daily records.
+- [hour.csv - hourly rental data](https://raw.githubusercontent.com/jayzhong676/Group30/main/data/hour.csv): 17,379 hourly records.
+
+If a CSV opens as text in your browser, press **Ctrl + S**, keep the `.csv` extension and save the file. Alternatively, open the repository's [data folder](data/), select a CSV and click **Download raw file**.
+
+## Use the application
+
+1. Launch the Windows executable or the Python source version.
+2. Click **Open CSV** and select a CSV file saved on your computer.
+3. Review the **Data validation** panel for missing fields, duplicate records and invalid values.
+4. Explore the tabs for monthly trends, weather, season, day type, weather spread, correlation, hourly curves and group details.
+5. Click **Export HTML report** to save a report with charts and analysis. Charts are embedded, so the report can be shared as one HTML file.
+6. Click **Export statistics CSV** to save the statistics tables.
+
+Use `hour.csv` to view the hourly curve. The other analysis tabs work with both daily and hourly input; hourly records are aggregated to daily totals where needed.
+
+Further instructions are available through the application's **Help** button and in the [operation guide](docs/Operation%20Guide.docx).
+
+## Run from Python source
+
+Install Python with tkinter support and Git, then open a terminal:
+
+```powershell
+git clone https://github.com/jayzhong676/Group30.git
+cd Group30
+python -m pip install -r requirements.txt
 python main.py
-python main.py data\day.csv
-
-REM single-file edition (identical features)
-python dist\bike_app_single.py
-python dist\bike_app_single.py data\day.csv
 ```
 
-The dataset shipped in `data/` is the official UCI file set: `day.csv` (731 days),
-`hour.csv` (17 379 hours) and the original `Readme.txt`.
+To open a sample dataset at startup:
 
-Then click **Open CSV** and choose `day.csv` (daily) or `hour.csv` (hourly).
-The Hourly curve tab only fills in for `hour.csv`; every other tab works for
-both, because hourly rows are aggregated to daily totals first.
+```powershell
+python main.py data/day.csv
+```
 
-## 2. What it does
+The project also includes a single-file Python edition:
 
-| Requirement (from the specification) | Where it lives |
+```powershell
+python dist/bike_app_single.py data/day.csv
+```
+
+If you use GitHub's **Code > Download ZIP**, extract the archive first. Run these commands from the extracted folder containing `main.py` and `requirements.txt`.
+
+## Features
+
+- CSV loading with encoding, delimiter and column-name detection.
+- Validation of missing columns, invalid dates, duplicate records, negative rental counts and invalid category codes.
+- Demand statistics by weather, season and working-day status.
+- Monthly trends, hourly profiles, charts and correlation analysis.
+- Standalone HTML reports and statistics CSV exports.
+- English and Traditional Chinese interface options.
+
+The CSV must include recognizable date and rental-count fields. In the supplied files, these are `dteday` and `cnt`. Weather, season and day-type comparisons use `weathersit`, `season` and `workingday`.
+
+## Project structure
+
+```text
+Group30/
+|-- main.py                     Application entry point
+|-- bike_demand/                GUI, loading, analysis, charts and reports
+|-- data/                       Sample daily and hourly CSV files
+|-- dist/bike_app_single.py     Single-file Python edition
+|-- docs/                       Operation guide, example report and screenshots
+|-- tests/run_checks.py         Project self-checks
+|-- tools/build_guide.py        Operation-guide build script
+|-- build_single_file.py        Single-file edition build script
+|-- requirements.txt           Python dependencies
+`-- README.md
+```
+
+Run the project self-checks after installing the dependencies:
+
+```powershell
+python tests/run_checks.py
+```
+
+## Troubleshooting
+
+| Problem | What to check |
 | --- | --- |
-| Read daily CSV files in the specified format | `loader.load()` — encoding and separator sniffing, header normalisation |
-| Check missing fields, duplicate dates, invalid values, classification codes | `loader.load()` — every finding becomes a bilingual `Issue`, listed in the *Data validation* panel and in the report |
-| Rental volumes grouped by weather, season, working day | `analyzer.group_stats()` — n / sum / mean / median / std / min / max / share |
-| Monthly trend and grouped comparison charts | `charts.py` — 7 figures, all embedded in the GUI |
-| Export an HTML report | `report.build_html()` — one standalone file, charts inlined as base64 |
-| Provide an operation guide | Help button in the window, `README.md`, and `docs/Operation Guide.docx` |
+| Cannot find the application | Open the [release page](https://github.com/jayzhong676/Group30/releases/latest), expand **Assets** and select `bike-demand-system-windows.exe`. |
+| Download fails or stops | Open the release page in Chrome or Edge and retry. Check your connection and disk space. Press **Ctrl + J** to read the browser's specific error. |
+| Downloaded source files instead of the app | Select the `.exe` under **Assets**, or follow the Python source instructions above. |
+| App window opens without charts | Click **Open CSV** and load a dataset. |
+| Hourly curve is empty | Load `hour.csv` or another compatible dataset containing hourly records. |
+| Missing required columns | Check for date and rental-count columns, such as `dteday` and `cnt`. |
+| Python reports missing packages | Run `python -m pip install -r requirements.txt` from the project folder. |
+| Chinese text appears as boxes | Install a font supporting Traditional Chinese, such as Microsoft JhengHei. |
 
-Non-functional requirements:
+## Sample data citation
 
-* **Performance** — 731 daily rows analyse in well under a second; a 17 379-row
-  hourly file is aggregated and drawn in about two seconds.
-* **Usability** — no command line needed, no coding knowledge required; the
-  language button swaps the whole interface.
-* **Reliability** — bad input never raises into the user's face: unreadable
-  files, missing columns, broken dates and negative counts are reported as
-  readable messages, and the analysis either continues with the valid rows or
-  stops with an explanation.
-* **Maintainability** — one module per concern, so a new factor (for example
-  wind gust) means adding a column to `analyzer` and one function in `charts`.
-* **Compatibility** — any CSV whose date and rental-count columns can be
-  recognised; UCI column names, `;`/tab separators, and UTF-8/cp950/Big5 encodings
-  are all accepted.
+The original sample files in `data/` come from the [UCI Bike Sharing Dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset), covering Capital Bikeshare in Washington, D.C., during 2011-2012.
 
-## 3. Project structure
-
-```
-bike_demand_system/
-├─ main.py                    entry point (modular edition)
-├─ bike_demand/
-│  ├─ __init__.py
-│  ├─ i18n.py                 bilingual strings + CJK font detection
-│  ├─ loader.py               reading, column detection, validation, daily roll-up
-│  ├─ analyzer.py             group statistics, trend, correlation, KPI, findings
-│  ├─ charts.py               seven matplotlib figures (returned, never shown)
-│  ├─ report.py               HTML report + CSV export
-│  └─ gui.py                  tkinter window
-├─ build_single_file.py       flattens the package into dist/bike_app_single.py
-├─ dist/bike_app_single.py    generated single-file edition
-├─ data/                      day.csv, hour.csv, original Readme.txt
-├─ docs/Operation Guide.docx  printable operation guide
-├─ docs/example-report.html   sample output produced from data/day.csv
-├─ docs/images/               screenshots used in the guide
-├─ tools/build_guide.py       regenerates the guide
-├─ tests/run_checks.py        self-checks (loader, charts, report, both editions)
-├─ requirements.txt
-└─ README.md
-```
-
-Run the self-checks at any time:
-
-```bat
-python tests\run_checks.py
-```
-
-## 4. Validation rules
-
-| Check | Level | Effect |
-| --- | --- | --- |
-| Date or rental-count column missing | error | analysis stops with a message |
-| Date cannot be parsed | warning | those rows are excluded |
-| Duplicate date (or date + hour) | warning | first occurrence kept |
-| `cnt` not numeric / negative | warning | those rows are excluded |
-| Category code outside its domain (season 1–4, weathersit 1–4, holiday/workingday 0–1, month 1–12, weekday 0–6, hour 0–23) | warning | code is blanked, row kept, group statistics skip it |
-| Weather variables outside a plausible range | warning | value is blanked |
-| `cnt` ≠ `casual` + `registered` | warning | reported only |
-| Date later than today | info | reported only |
-
-## 5. Outputs
-
-* **HTML report** — header with dataset facts, KPI cards, key findings, seven
-  charts, the group tables and the validation list. Charts are embedded, so the
-  single `.html` file is enough.
-* **Statistics CSV** — `group_stats_weathersit.csv`, `group_stats_season.csv`,
-  `group_stats_workingday.csv`, `monthly_trend.csv`, `hourly_profile.csv`
-  (UTF-8 with BOM, so Excel opens them correctly).
-
-## 6. Troubleshooting
-
-| Symptom | Fix |
-| --- | --- |
-| Charts show a matplotlib hint | `pip install matplotlib` |
-| Chinese characters appear as boxes | Microsoft JhengHei (微軟正黑體) or another CJK font must be installed; the app picks it automatically |
-| "Missing required column(s)" | the file needs a date column and a count column; rename them to `dteday` / `cnt` if needed |
-| Everything shows a warning about category codes | the file probably uses text labels instead of 1–4 codes |
-| The window opens but stays empty | open a CSV first — nothing is drawn before a dataset exists |
-
-## 7. Data citation
-
-Fanaee-T, H. and Gama, J. (2013) *Event labeling combining ensemble detectors
-and background knowledge*, Progress in Artificial Intelligence, pp. 1–15,
-Springer. Dataset: <https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset>
-
----
-
-## 繁體中文摘要
-
-本系統讀取共享單車租借 CSV，檢查缺欄、重複日期、非法數值與無效分類代碼，
-依天氣狀況、季節與日類型計算租借量統計，繪製七張圖表，並匯出一份可直接提交的
-HTML 報告。介面為 tkinter 視窗，右上角可切換繁體中文與 English。
-
-* 安裝：`pip install -r requirements.txt`
-* 啟動：`python main.py`（模組版）或 `python dist\bike_app_single.py`（單檔版）
-* 操作：按「開啟 CSV 檔」選 `day.csv` 或 `hour.csv` → 右側八個頁籤看圖表與明細
-  → 按「匯出 HTML 報告」或「匯出統計 CSV」
-* 說明：視窗內「說明」按鈕、本 README、以及 `docs/Operation Guide.docx`
+Fanaee-T, H. and Gama, J. (2013). *Event labeling combining ensemble detectors and background knowledge*. Progress in Artificial Intelligence, 2, 113-127.
